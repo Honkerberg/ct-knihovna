@@ -1,0 +1,33 @@
+erDiagram
+    USERS {
+        int id PK
+        string name
+        string email
+        datetime created_at
+        datetime updated_at
+    }
+    
+    BOOKS {
+        int id PK
+        string title
+        string author
+        string isbn
+        boolean is_available
+        datetime created_at
+        datetime updated_at
+    }
+    
+    LOANS {
+        int id PK
+        int book_id FK
+        int user_id FK
+        datetime borrowed_at
+        datetime due_date
+        datetime returned_at
+        string status
+        datetime created_at
+        datetime updated_at
+    }
+    
+    USERS ||--o{ LOANS : "can have multiple"
+    BOOKS ||--o{ LOANS : "can be borrowed multiple times"

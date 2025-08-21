@@ -1,0 +1,66 @@
+graph TB
+    subgraph "Client Layer"
+        WEB[Web Browser]
+        MOBILE[Mobile App]
+        API_CLIENT[API Client]
+    end
+
+    subgraph "API Layer"
+        ROUTES[FastAPI Routes]
+        MIDDLEWARE[Middleware]
+        VALIDATION[Request Validation]
+    end
+
+    subgraph "Service Layer"
+        BOOK_SERVICE[Book Service]
+        LOAN_SERVICE[Loan Service]
+        USER_SERVICE[User Service]
+    end
+
+    subgraph "Repository Layer"
+        BOOK_REPO[Book Repository]
+        LOAN_REPO[Loan Repository]
+        USER_REPO[User Repository]
+    end
+
+    subgraph "Model Layer"
+        BOOK_MODEL[Book Model]
+        LOAN_MODEL[Loan Model]
+        USER_MODEL[User Model]
+    end
+
+    subgraph "Database Layer"
+        DB[(SQLite/PostgreSQL)]
+    end
+
+    WEB --> ROUTES
+    MOBILE --> ROUTES
+    API_CLIENT --> ROUTES
+
+    ROUTES --> MIDDLEWARE
+    MIDDLEWARE --> VALIDATION
+    VALIDATION --> BOOK_SERVICE
+    VALIDATION --> LOAN_SERVICE
+    VALIDATION --> USER_SERVICE
+
+    BOOK_SERVICE --> BOOK_REPO
+    LOAN_SERVICE --> LOAN_REPO
+    LOAN_SERVICE --> BOOK_REPO
+    USER_SERVICE --> USER_REPO
+
+    BOOK_REPO --> BOOK_MODEL
+    LOAN_REPO --> LOAN_MODEL
+    USER_REPO --> USER_MODEL
+
+    BOOK_MODEL --> DB
+    LOAN_MODEL --> DB
+    USER_MODEL --> DB
+
+    style ROUTES fill:#ffcdd2
+    style BOOK_SERVICE fill:#e1f5fe
+    style LOAN_SERVICE fill:#e1f5fe
+    style USER_SERVICE fill:#e1f5fe
+    style BOOK_REPO fill:#f3e5f5
+    style LOAN_REPO fill:#f3e5f5
+    style USER_REPO fill:#f3e5f5
+    style DB fill:#e8f5e8

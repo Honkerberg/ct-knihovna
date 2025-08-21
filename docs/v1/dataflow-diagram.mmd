@@ -1,0 +1,46 @@
+flowchart TD
+    A[Client Request] --> B{Authentication Check}
+    B -->|Valid x-user-id| C[Validate Request Data]
+    B -->|Invalid| Z1[Return 401]
+
+    C --> D{Request Type}
+
+    D -->|Borrow Book| E[Check Book Availability]
+    D -->|Return Book| M[Find Active Loan]
+    D -->|List Books| S[Get Available Books]
+
+    E --> F{Book Available?}
+    F -->|No| Z2[Return 409 Conflict]
+    F -->|Yes| G[Create Loan Record]
+
+    G --> H[Update Book Status to Unavailable]
+    H --> I[Return Loan Details]
+
+    M --> N{Loan Exists & Active?}
+    N -->|No| Z3[Return 404 Not Found]
+    N -->|Yes| O[Update Loan with Return Date]
+
+    O --> P[Update Book Status to Available]
+    P --> Q[Return Updated Loan]
+
+    S --> T[Query Available Books]
+    T --> U[Return Book List]
+
+    I --> V[Success Response]
+    Q --> V
+    U --> V
+
+    V --> W[Send to Client]
+
+    Z1 --> X[Error Response]
+    Z2 --> X
+    Z3 --> X
+    X --> W
+
+    style A fill:#e3f2fd
+    style V fill:#e8f5e8
+    style X fill:#ffebee
+    style B fill:#fff3e0
+    style D fill:#fff3e0
+    style F fill:#fff3e0
+    style N fill:#fff3e0

@@ -1,0 +1,39 @@
+sequenceDiagram
+    participant Client
+    participant API as FastAPI Router
+    participant Service as Loan Service
+    participant BookRepo as Book Repository
+    participant LoanRepo as Loan Repository
+    participant DB as Database
+
+    Note over Client,DB: Proces vypůjčení knihy
+
+    Client->>+API: POST /api/v1/loans<br/>{book_id: 1}<br/>Header: x-user-id: 123
+
+    API->>+Service: borrow_book(book_id=1, user_id=123)
+
+    Service->>+BookRepo: get_book_by_id(1)
+    BookRepo->>+DB: SELECT * FROM books WHERE id=1
+    DB-->>-BookRepo: Book data
+    BookRepo-->>-Service: Book object
+
+    alt Book not found
+        Service-->>API: BookNotFoundError
+        API-->>Client: 404 Not Found
+    else Book not available
+        Service-->>API: BookNotAvailableError
+        API-->>Client: 409 Conflict
+    else Book available
+        Service->>+LoanRepo: create_loan(book_id=1, user_id=123)
+        LoanRepo->>+DB: INSERT INTO loans...
+        DB-->>-LoanRepo: Loan created
+        LoanRepo-->>-Service: Loan object
+
+        Service->>+BookRepo: update_book_availability(1, False)
+        BookRepo->>+DB: UPDATE books SET is_available=False...
+        DB-->>-BookRepo: Updated
+        BookRepo-->>-Service: Success
+
+        Service-->>-API: Loan object
+        API-->>-Client: 201 Created<br/>{loan_id, book_id, user_id, borrowed_at}
+    end

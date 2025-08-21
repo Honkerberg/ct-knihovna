@@ -1,0 +1,28 @@
+graph TD
+    A[Client Application] --> B[FastAPI Application]
+
+    B --> C[Books API /api/v1/books]
+    B --> D[Loans API /api/v1/loans]
+    B --> E[Users API /api/v1/users]
+
+    C --> C1[GET / - List all books]
+    C --> C2[GET /:id - Get book detail]
+    C --> C3[POST / - Create new book]
+    C --> C4[PUT /:id - Update book]
+    C --> C5[DELETE /:id - Delete book]
+    C --> C6[GET /available - List available books]
+
+    D --> D1[POST / - Borrow book]
+    D --> D2[PUT /:id/return - Return book]
+    D --> D3[GET / - List all loans]
+    D --> D4[GET /:id - Get loan detail]
+    D --> D5[GET /active - List active loans]
+    D --> D6[GET /history - Loan history]
+
+    E --> E1[GET /:id/loans - User's loans]
+    E --> E2[GET /:id - Get user detail]
+    E --> E3[POST / - Create user]
+
+    style C fill:#e1f5fe
+    style D fill:#f3e5f5
+    style E fill:#e8f5e8
